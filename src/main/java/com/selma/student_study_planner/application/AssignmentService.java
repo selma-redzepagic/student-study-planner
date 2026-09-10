@@ -20,6 +20,10 @@ public class AssignmentService {
         return assignmentRepository.findByCourseId(courseId);
     }
 
+    public List<Assignment> getAllAssignmentsForUser(Long userId) {
+        return assignmentRepository.findAllForUser(userId);
+    }
+
     public Assignment createAssignment(Long courseId, Assignment assignment) {
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new RuntimeException("Course not found with id: " + courseId));

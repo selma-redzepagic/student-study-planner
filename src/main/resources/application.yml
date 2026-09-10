@@ -1,22 +1,11 @@
 spring:
-  mail:
-    host: smtp.gmail.com
-    port: 587
-    username: selmaaredzepagic@gmail.com
-    password: erzllpzdakowzmbb
-    properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            enable: true
   application:
     name: student-study-planner
 
   datasource:
-    url: jdbc:mysql://localhost:3307/studyplanner?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: student
-    password: student
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3307/studyplanner?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${SPRING_DATASOURCE_USERNAME:student}
+    password: ${SPRING_DATASOURCE_PASSWORD:student}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -28,16 +17,24 @@ spring:
         format_sql: true
     database-platform: org.hibernate.dialect.MySQLDialect
 
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
 jwt:
-  secret: HVEm5nq05PYwJec1bJ4+21yxkrAMij6hpxly4GguUmg=
+  secret: ${JWT_SECRET}
   expiration: 86400000
 
-#logging:
-#  level:
-#    org.springframework.security: DEBUG
-
 server:
-  port: 8080
+  port: ${PORT:8080}
   error:
     include-stacktrace: never
     include-message: always

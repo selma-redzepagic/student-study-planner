@@ -1,16 +1,18 @@
 package com.selma.student_study_planner.web;
 
 import com.selma.student_study_planner.application.AssignmentService;
+import com.selma.student_study_planner.domain.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import com.selma.student_study_planner.domain.Assignment;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/assignment")
+@RequestMapping("/api/assignments")
 @RequiredArgsConstructor
 public class AssignmentController {
 
@@ -41,5 +43,10 @@ public class AssignmentController {
     public ResponseEntity<Void> deleteAssignment(@PathVariable Long id) {
         assignmentService.deleteAssignment(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Assignment>> getAllForUser(@AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(assignmentService.getAllAssignmentsForUser(user.getId()));
     }
 }

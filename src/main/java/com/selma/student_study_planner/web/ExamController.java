@@ -2,9 +2,11 @@ package com.selma.student_study_planner.web;
 
 import com.selma.student_study_planner.application.ExamService;
 import com.selma.student_study_planner.domain.Exam;
+import com.selma.student_study_planner.domain.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -52,5 +54,10 @@ public class ExamController {
     public ResponseEntity<String> sendReminder(@PathVariable Long id) {
         examService.sendReminderIfNeeded(id);
         return ResponseEntity.ok("Reminder check complete");
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Exam>> getAllForUser(@AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(examService.getAllExamsForUser(user.getId()));
     }
 }

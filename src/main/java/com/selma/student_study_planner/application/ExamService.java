@@ -26,6 +26,10 @@ public class ExamService {
         return examRepository.findByCourseId(courseId);
     }
 
+    public List<Exam> getAllExamsForUser(Long userId) {
+        return examRepository.findAllForUser(userId);
+    }
+
     public Exam createExam(Long courseId, Exam exam) {
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new RuntimeException("Course not found with id: " + courseId));

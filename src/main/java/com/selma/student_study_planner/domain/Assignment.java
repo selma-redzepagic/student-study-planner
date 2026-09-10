@@ -1,6 +1,7 @@
 package com.selma.student_study_planner.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
@@ -45,4 +46,9 @@ public class Assignment {
 
     @LastModifiedDate
     private LocalDateTime updatedAt;
+
+    @JsonProperty("courseName")
+    public String getCourseName() {
+        return course != null ? course.getName() : null;
+    }
 }

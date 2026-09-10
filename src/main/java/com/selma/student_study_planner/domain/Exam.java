@@ -1,6 +1,7 @@
 package com.selma.student_study_planner.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -44,4 +45,14 @@ public class Exam {
 
     @LastModifiedDate
     private LocalDateTime updatedAt;
+
+    @JsonProperty("courseName")
+    public String getCourseName() {
+        return course != null ? course.getName() : null;
+    }
+
+    @JsonProperty("courseId")
+    public Long getCourseId() {
+        return course != null ? course.getId() : null;
+    }
 }

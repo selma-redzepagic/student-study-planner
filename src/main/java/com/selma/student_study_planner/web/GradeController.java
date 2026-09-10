@@ -21,12 +21,13 @@ public class GradeController {
         return ResponseEntity.ok(gradeService.getGradesForCourse(courseId));
     }
 
-    @PostMapping("/course/{courseId}")
+    @PostMapping("/course/{courseId}/category/{categoryId}")
     public ResponseEntity<Grade> createGrade(
             @PathVariable Long courseId,
+            @PathVariable Long categoryId,
             @Valid @RequestBody Grade grade
     ) {
-        return ResponseEntity.ok(gradeService.createGrade(courseId, grade));
+        return ResponseEntity.ok(gradeService.createGrade(courseId, categoryId, grade));
     }
 
     @PutMapping("/{id}")
