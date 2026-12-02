@@ -11,7 +11,7 @@ A full-stack web application for students to manage courses, assignments, exams,
 
 ## Status
 
-🚧 In development — currently building out core domain entities and database schema.
+Deployment in process.
 
 ## Features (planned)
 
