@@ -43,7 +43,6 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const DAY_NAMES = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
 const START_HOUR = 7;
 const END_HOUR = 22;
-const navigate = useNavigate();
 
 function getWeekStart(date: Date) {
     const d = new Date(date);
@@ -55,6 +54,7 @@ function getWeekStart(date: Date) {
 }
 
 export default function Schedule() {
+    const navigate = useNavigate();
     const [sessions, setSessions] = useState<StudySession[]>([]);
     const [classTimes, setClassTimes] = useState<CourseSchedule[]>([]);
     const [courses, setCourses] = useState<Course[]>([]);
