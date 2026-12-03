@@ -11,7 +11,7 @@ A full-stack web application for students to manage courses, assignments, exams,
 
 ## Status
 
-Deployment in process.
+Deployed and finished.
 
 ## Features (planned)
 
